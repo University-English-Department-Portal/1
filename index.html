@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLSHM English Dept | Student Portal</title>
+    <!-- Google Fonts for Academic yet Modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS VARIABLES */
+        :root {
+            --primary-color: #1a365d; /* Academic Navy Blue */
+            --secondary-color: #ecc94b; /* Gold/Yellow */
+            --bg-light: #f7fafc;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --white: #ffffff;
+            --danger: #e53e3e;
+        }
+
+        /* GLOBAL STYLES */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
+        h1, h2, h3 { font-family: 'Merriweather', serif; color: var(--primary-color); }
+        a { text-decoration: none; color: inherit; }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 2rem 0; }
+        
+        /* ==================================================================== */
+        /* HEADER / NAV STYLES (KEEP WITH HEADER PHP INCLUDE)                   */
+        /* ==================================================================== */
+        .site-header { background: var(--primary-color); color: var(--white); position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 1rem 5%; max-width: 1200px; margin: 0 auto; }
+        .logo { font-family: 'Merriweather', serif; font-size: 1.5rem; font-weight: 700; color: var(--secondary-color); display: flex; align-items: center; gap: 10px; }
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a { font-weight: 600; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--secondary-color); }
+        .mobile-menu-btn { display: none; font-size: 1.5rem; cursor: pointer; color: var(--secondary-color); }
+
+        /* ==================================================================== */
+        /* MAIN CONTENT STYLES                                                  */
+        /* ==================================================================== */
+        .hero { background: linear-gradient(rgba(26, 54, 93, 0.9), rgba(26, 54, 93, 0.8)), url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200') center/cover; color: var(--white); text-align: center; padding: 5rem 1rem; }
+        .hero h1 { color: var(--white); font-size: 2.5rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.1rem; max-width: 600px; margin: 0 auto 2rem; color: #e2e8f0; }
+        .btn { display: inline-block; background: var(--secondary-color); color: var(--primary-color); padding: 0.8rem 1.5rem; border-radius: 5px; font-weight: bold; transition: background 0.3s; }
+        .btn:hover { background: #d6b53e; }
+
+        /* Section Headings */
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-header h2 { font-size: 2rem; position: relative; display: inline-block; }
+        .section-header h2::after { content: ''; width: 50%; height: 3px; background: var(--secondary-color); position: absolute; bottom: -10px; left: 25%; }
+
+        /* Resource Hub Grid */
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .card { background: var(--white); border-radius: 8px; padding: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-top: 4px solid var(--primary-color); transition: transform 0.3s; }
+        .card:hover { transform: translateY(-5px); }
+        .card h3 { margin-bottom: 1rem; display: flex; justify-content: space-between; }
+        .tag { background: var(--bg-light); padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-family: 'Inter', sans-serif; color: var(--text-light); }
+        .module-list { list-style: none; margin-bottom: 1.5rem; }
+        .module-list li { padding: 0.5rem 0; border-bottom: 1px solid #edf2f7; font-size: 0.95rem; }
+        .module-list li::before { content: '📄 '; }
+
+        /* Exam Tracker */
+        .exam-tracker { background: var(--primary-color); color: var(--white); padding: 3rem; border-radius: 8px; margin: 3rem 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+        .exam-tracker h2 { color: var(--secondary-color); margin-bottom: 1rem; }
+        .countdown { display: flex; gap: 1rem; text-align: center; }
+        .time-box { background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 5px; min-width: 80px; }
+        .time-box span { display: block; font-size: 2rem; font-weight: bold; font-family: 'Merriweather', serif; color: var(--secondary-color); }
+        .exam-links { margin-top: 2rem; }
+        .exam-links a { color: var(--white); text-decoration: underline; margin-right: 1rem; }
+
+        /* PFE Guide Section */
+        .pfe-section { background: var(--white); padding: 3rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .step-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem; }
+        .step { text-align: center; }
+        .step-number { width: 40px; height: 40px; background: var(--secondary-color); color: var(--primary-color); font-weight: bold; display: flex; align-items: center; justify-content: center; border-radius: 50%; margin: 0 auto 1rem auto; font-size: 1.2rem; }
+
+        /* ==================================================================== */
+        /* FOOTER STYLES (KEEP WITH FOOTER PHP INCLUDE)                         */
+        /* ==================================================================== */
+        .site-footer { background: var(--text-dark); color: var(--white); text-align: center; padding: 2rem 1rem; margin-top: 4rem; }
+        .site-footer p { font-size: 0.9rem; color: #a0aec0; }
+        .footer-links { margin-top: 1rem; display: flex; justify-content: center; gap: 1rem; }
+        .footer-links a { color: var(--secondary-color); font-size: 0.9rem; }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; width: 100%; background: var(--primary-color); position: absolute; top: 100%; left: 0; padding: 1rem 0; text-align: center; }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .exam-tracker { flex-direction: column; text-align: center; }
+            .countdown { justify-content: center; margin-top: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================================================================== -->
+    <!-- BEGIN PHP INCLUDE: header.php                                        -->
+    <!-- ==================================================================== -->
+    <header class="site-header">
+        <div class="nav-container">
+            <div class="logo">
+                <span>📚</span> FLSHM English
+            </div>
+            <div class="mobile-menu-btn" id="mobile-menu-btn">☰</div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#resources">Resource Hub</a></li>
+                <li><a href="#exams">Exam Tracker</a></li>
+                <li><a href="#pfe">PFE Guide</a></li>
+                <li><a href="#club">English Club</a></li>
+            </ul>
+        </div>
+    </header>
+    <!-- ==================================================================== -->
+    <!-- END PHP INCLUDE: header.php                                          -->
+    <!-- ==================================================================== -->
+
+
+    <!-- ==================================================================== -->
+    <!-- MAIN CONTENT                                                         -->
+    <!-- ==================================================================== -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Welcome to the FLSH Mohammedia Alternative Portal</h1>
+            <p>Your centralized hub for Études Anglaises. Find your S1-S6 modules, track exam dates, access PFE guidelines, and connect with the English Club community.</p>
+            <a href="#resources" class="btn">Browse Resources</a>
+        </section>
+
+        <div class="container">
+            
+            <!-- 1. Resource Hub -->
+            <section id="resources" style="margin-top: 4rem;">
+                <div class="section-header">
+                    <h2>Resource Hub (S1 - S6)</h2>
+                    <p style="margin-top: 1rem; color: var(--text-light);">Download PDF lectures, summaries, and presentations categorized by semester.</p>
+                </div>
+                
+                <div class="grid-container">
+                    <!-- S1 Card -->
+                    <div class="card">
+                        <h3>Semester 1 <span class="tag">Autumn</span></h3>
+                        <ul class="module-list">
+                            <li>Reading Comprehension</li>
+                            <li>Grammar 1</li>
+                            <li>Spoken English</li>
+                            <li>Study Skills</li>
+                        </ul>
+                        <a href="#" class="btn" style="width: 100%; text-align: center; font-size: 0.9rem;">Access S1 Drive</a>
+                    </div>
+
+                    <!-- S3 Card -->
+                    <div class="card">
+                        <h3>Semester 3 <span class="tag">Autumn</span></h3>
+                        <ul class="module-list">
+                            <li>British Culture & Society</li>
+                            <li>Extensive Reading</li>
+                            <li>Composition 2</li>
+                            <li>Initiation to Translation</li>
+                        </ul>
+                        <a href="#" class="btn" style="width: 100%; text-align: center; font-size: 0.9rem;">Access S3 Drive</a>
+                    </div>
+
+                    <!-- S5 Card (Literature/Linguistics) -->
+                    <div class="card">
+                        <h3>Semester 5 <span class="tag">Literature Track</span></h3>
+                        <ul class="module-list">
+                            <li>18th & 19th Century Novel</li>
+                            <li>Classical Poetry</li>
+                            <li>Literary Criticism</li>
+                            <li>Translation (Arabic/English)</li>
+                        </ul>
+                        <a href="#" class="btn" style="width: 100%; text-align: center; font-size: 0.9rem;">Access S5 Drive</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Exam Tracker -->
+            <section id="exams">
+                <div class="exam-tracker">
+                    <div>
+                        <h2>Spring Exams: Session Ordinaire</h2>
+                        <p>Track the time left until the official FLSHM S2/S4/S6 exams.</p>
+                        <div class="exam-links">
+                            <a href="#">View Official Schedule (PDF)</a> | 
+                            <a href="#">Past "Rattrapage" Archives</a>
+                        </div>
+                    </div>
+                    <div class="countdown" id="countdown">
+                        <div class="time-box"><span id="days">00</span>Days</div>
+                        <div class="time-box"><span id="hours">00</span>Hours</div>
+                        <div class="time-box"><span id="minutes">00</span>Mins</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. PFE Guide -->
+            <section id="pfe" class="pfe-section">
+                <div class="section-header">
+                    <h2>The S6 "PFE" Guide</h2>
+                    <p style="margin-top: 1rem; color: var(--text-light);">A step-by-step guide to choosing a supervisor and formatting your Final Year Project (Projet de Fin d'Études) at FLSHM.</p>
+                </div>
+                
+                <div class="step-list">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Choose a Track</h3>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Decide between Cultural Studies, Applied Linguistics, or Literature. This dictates your supervisor.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Contact Supervisor</h3>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Check the administration board (or our database) for supervisor availability and email them your proposal.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>FLSHM Formatting</h3>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Follow APA or MLA strictly. 30-40 pages standard. Download the official FLSHM cover page template below.</p>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="#" class="btn">Download PFE Template & Guidelines</a>
+                </div>
+            </section>
+
+            <!-- 4. Club Space -->
+            <section id="club" style="margin-top: 4rem;">
+                <div class="section-header">
+                    <h2>English Club Space</h2>
+                    <p style="margin-top: 1rem; color: var(--text-light);">Join workshops, public speaking events, and career guidance sessions designed for Moroccan English students.</p>
+                </div>
+                <div class="grid-container">
+                    <div class="card">
+                        <h3 style="color: var(--primary-color);">Public Speaking Workshop</h3>
+                        <p><strong>Date:</strong> Next Wednesday, 14:00</p>
+                        <p><strong>Location:</strong> Amphi 3</p>
+                        <p style="font-size: 0.9rem; margin-top: 1rem;">Overcome stage fright and improve your spoken English with peer-led activities.</p>
+                        <a href="#" style="display: inline-block; margin-top: 1rem; color: var(--secondary-color); font-weight: bold;">Register Now →</a>
+                    </div>
+                    <div class="card">
+                        <h3 style="color: var(--primary-color);">Career Paths in Morocco</h3>
+                        <p><strong>Date:</strong> Next Friday, 10:00</p>
+                        <p><strong>Location:</strong> Salle 12</p>
+                        <p style="font-size: 0.9rem; margin-top: 1rem;">What can you do with an English degree? Teaching (CRMEF), Translation, Call Centers, or Journalism.</p>
+                        <a href="#" style="display: inline-block; margin-top: 1rem; color: var(--secondary-color); font-weight: bold;">Register Now →</a>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+
+    <!-- ==================================================================== -->
+    <!-- BEGIN PHP INCLUDE: footer.php                                        -->
+    <!-- ==================================================================== -->
+    <footer class="site-footer">
+        <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+            <span>📚</span> FLSHM Alternative Portal
+        </div>
+        <p>Created by and for Études Anglaises students. This is an unofficial portal meant to assist students alongside official administration boards.</p>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Contact Admin</a>
+            <a href="#">Contribute PDF</a>
+        </div>
+        <p style="margin-top: 2rem; font-size: 0.8rem;">&copy; 2023 FLSH Mohammedia English Dept Students. All Rights Reserved.</p>
+    </footer>
+    <!-- ==================================================================== -->
+    <!-- END PHP INCLUDE: footer.php                                          -->
+    <!-- ==================================================================== -->
+
+
+    <!-- ==================================================================== -->
+    <!-- JAVASCRIPT LOGIC                                                     -->
+    <!-- ==================================================================== -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // 2. Exam Countdown Timer Logic
+        // Set an arbitrary exam date for the "Session Ordinaire"
+        const examDate = new Date("June 10, 2024 08:30:00").getTime();
+
+        const updateCountdown = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = examDate - now;
+
+            // Calculate time parts
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+            // Display results
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+
+            // If exam started/passed
+            if (distance < 0) {
+                clearInterval(updateCountdown);
+                document.getElementById("countdown").innerHTML = "<div class='time-box'><span>Good Luck!</span>Exams have started.</div>";
+            }
+        }, 1000);
+        
+        // 3. Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                navLinks.classList.remove('active'); // close mobile menu on click
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
